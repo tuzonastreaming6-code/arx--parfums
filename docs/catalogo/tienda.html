@@ -1,578 +1,151 @@
 <!DOCTYPE html>
-<html lang="es"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>ARX Parfums — Tienda</title>
-<link href="../assets/img/logo.jpg" rel="icon"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" rel="stylesheet"/>
-<link href="./css/main.css" rel="stylesheet"/>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ARX Parfums — Tienda</title>
+    <link rel="icon" href="../assets/img/logo.jpg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css">
+    <link rel="stylesheet" href="./css/main.css">
 </head>
 <body>
 <div class="wrapper">
-<header class="header-mobile">
-<h1 class="logo">ARX <span style="font-size:.6em;letter-spacing:.2em;">PARFUMS</span></h1>
-<button class="open-menu" id="open-menu">
-<i class="bi bi-list"></i>
-</button>
-</header>
-<aside>
-<button class="close-menu" id="close-menu">
-<i class="bi bi-x"></i>
-</button>
-<div>
-<header>
-<div class="sidebar-logo-wrap">
-<img alt="ARX Parfums" src="../assets/img/logo.jpg"/>
-<div>
-<h1 class="logo">ARX</h1>
-<span class="logo-sub">PARFUMS</span>
-</div>
-</div>
-</header>
-<nav>
-<ul class="menu">
-<li>
-<button class="boton-menu boton-categoria active" id="todos">
-<i class="bi bi-hand-index-thumb-fill"></i> Todos los productos
+
+    <header class="header-mobile">
+        <h1 class="logo">ARX <span style="font-size:.6em;letter-spacing:.2em;">PARFUMS</span></h1>
+        <button class="open-menu" id="open-menu">
+            <i class="bi bi-list"></i>
+        </button>
+    </header>
+
+    <aside>
+        <button class="close-menu" id="close-menu">
+            <i class="bi bi-x"></i>
+        </button>
+        <div>
+            <header>
+                <div class="sidebar-logo-wrap">
+                    <img src="../assets/img/logo.jpg" alt="ARX Parfums">
+                    <div>
+                        <h1 class="logo">ARX</h1>
+                        <span class="logo-sub">PARFUMS</span>
+                    </div>
+                </div>
+            </header>
+            <nav>
+                <ul class="menu">
+                    <li>
+                        <button id="todos" class="boton-menu boton-categoria active">
+                            <i class="bi bi-hand-index-thumb-fill"></i> Todos los productos
                         </button>
-</li>
-<li>
-<button class="boton-menu boton-categoria" id="cat_5">
-<i class="bi bi-hand-index-thumb"></i> Perfumes hombre                        </button>
-</li>
-<li>
-<button class="boton-menu boton-categoria" id="cat_6">
-<i class="bi bi-hand-index-thumb"></i> Perfumes mujer                        </button>
-</li>
-<li>
-<button class="boton-menu boton-categoria" id="cat_7">
-<i class="bi bi-hand-index-thumb"></i> Esencias                        </button>
-</li>
-<li>
-<button class="boton-menu boton-categoria" id="cat_8">
-<i class="bi bi-hand-index-thumb"></i> Accesorios                        </button>
-</li>
-<li>
-<a class="boton-menu boton-carrito" href="./carrito.php">
-<i class="bi bi-cart-fill"></i> Carrito
-                            <span class="numerito" id="numerito">0</span>
-</a>
-</li>
-</ul>
-</nav>
-</div>
-<footer>
-<p class="texto-footer">© 2025 ARX Parfums</p>
-</footer>
-</aside>
-<main>
-<h2 class="titulo-principal" id="titulo-principal">Todos los productos</h2>
-<div class="barra-herramientas">
-<div class="buscador-wrap">
-<i class="bi bi-search buscador-icono"></i>
-<input class="buscador" id="buscador" placeholder="Buscar producto..." type="text"/>
-</div>
-<select class="ordenar-select" id="ordenar">
-<option value="default">Ordenar por</option>
-<option value="menor">Precio: menor a mayor</option>
-<option value="mayor">Precio: mayor a menor</option>
-<option value="az">Nombre: A → Z</option>
-<option value="za">Nombre: Z → A</option>
-</select>
-</div>
-<p class="contador-productos" id="contador-productos">Mostrando 34 productos</p>
-<div class="contenedor-productos" id="contenedor-productos"><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="9pm Afnan" class="producto-imagen" src="../assets/img/productos/prod_41_1786501551.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">9pm Afnan</h3>
-<p class="producto-precio">Gs. 290.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_41">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Al Fursan Unlimited" class="producto-imagen" src="../assets/img/productos/prod_36_1786995939.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Al Fursan Unlimited</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_36">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Al Fursan Unlimited (Mujer)" class="producto-imagen" src="../assets/img/productos/prod_26_1786996448.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Al Fursan Unlimited (Mujer)</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_26">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Al Fursan Untamed" class="producto-imagen" src="../assets/img/productos/prod_37_1786501859.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Al Fursan Untamed</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_37">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Ameerat Al Arab" class="producto-imagen" src="../assets/img/productos/prod_22_1786995969.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Ameerat Al Arab</h3>
-<p class="producto-precio">Gs. 220.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_22">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<img alt="Bade'e Amethyst" class="producto-imagen" src="../assets/img/productos/prod_29_1786502002.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Bade'e Amethyst</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock sin-stock"><i class="bi bi-x-circle"></i> Sin stock</p>
-<button class="producto-agregar" disabled="" id="prod_29">
-                    Sin stock
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<img alt="Bade'e Honor y Glory" class="producto-imagen" src="../assets/img/productos/prod_30_1786502071.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Bade'e Honor y Glory</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock sin-stock"><i class="bi bi-x-circle"></i> Sin stock</p>
-<button class="producto-agregar" disabled="" id="prod_30">
-                    Sin stock
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="CDN Intense Man" class="producto-imagen" src="../assets/img/productos/prod_42_1786501622.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">CDN Intense Man</h3>
-<p class="producto-precio">Gs. 300.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_42">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Daring Blue" class="producto-imagen" src="../assets/img/productos/prod_40_1786995780.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Daring Blue</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_40">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Eclaire" class="producto-imagen" src="../assets/img/productos/prod_21_1786995994.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Eclaire</h3>
-<p class="producto-precio">Gs. 280.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_21">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Fakhar Platin" class="producto-imagen" src="../assets/img/productos/prod_49_1786501723.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Fakhar Platin</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_49">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<img alt="Habik" class="producto-imagen" src="../assets/img/productos/prod_23_1786995954.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Habik</h3>
-<p class="producto-precio">Gs. 220.000</p>
-<p class="producto-stock sin-stock"><i class="bi bi-x-circle"></i> Sin stock</p>
-<button class="producto-agregar" disabled="" id="prod_23">
-                    Sin stock
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Hawas Fire" class="producto-imagen" src="../assets/img/productos/prod_43_1786995761.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Hawas Fire</h3>
-<p class="producto-precio">Gs. 320.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_43">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<img alt="Hawas Ice" class="producto-imagen" src="../assets/img/productos/prod_47_1786501900.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Hawas Ice</h3>
-<p class="producto-precio">Gs. 350.000</p>
-<p class="producto-stock sin-stock"><i class="bi bi-x-circle"></i> Sin stock</p>
-<button class="producto-agregar" disabled="" id="prod_47">
-                    Sin stock
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Hayaati" class="producto-imagen" src="../assets/img/productos/prod_33_1786501831.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Hayaati</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_33">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Hayaati Blanco" class="producto-imagen" src="../assets/img/productos/prod_19_1786502054.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Hayaati Blanco</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_19">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Hayaati Florence" class="producto-imagen" src="../assets/img/productos/prod_20_1786996013.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Hayaati Florence</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_20">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<img alt="Her Confession" class="producto-imagen" src="../assets/img/productos/prod_28_1786995893.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Her Confession</h3>
-<p class="producto-precio">Gs. 300.000</p>
-<p class="producto-stock sin-stock"><i class="bi bi-x-circle"></i> Sin stock</p>
-<button class="producto-agregar" disabled="" id="prod_28">
-                    Sin stock
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Khamrah" class="producto-imagen" src="../assets/img/productos/prod_44_1786995632.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Khamrah</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_44">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Kingsman" class="producto-imagen" src="../assets/img/productos/prod_39_1786995810.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Kingsman</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_39">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Mayar Cherry" class="producto-imagen" src="../assets/img/productos/prod_32_1786502127.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Mayar Cherry</h3>
-<p class="producto-precio">Gs. 230.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_32">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Odyssey Go Mango" class="producto-imagen" src="../assets/img/productos/prod_46_1786501646.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Odyssey Go Mango</h3>
-<p class="producto-precio">Gs. 350.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_46">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Odyssey Home" class="producto-imagen" src="../assets/img/productos/prod_48_1786994881.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Odyssey Home</h3>
-<p class="producto-precio">Gs. 240.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_48">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Odyssey Mandarin Sky" class="producto-imagen" src="../assets/img/productos/prod_34_1786995834.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Odyssey Mandarin Sky</h3>
-<p class="producto-precio">Gs. 280.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_34">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Odyssey Mega" class="producto-imagen" src="../assets/img/productos/prod_45_1786501673.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Odyssey Mega</h3>
-<p class="producto-precio">Gs. 270.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_45">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Qaed Al Fursan" class="producto-imagen" src="../assets/img/productos/prod_35_1786996181.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Qaed Al Fursan</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_35">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Qimmah For Women" class="producto-imagen" src="../assets/img/productos/prod_27_1786995919.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Qimmah For Women</h3>
-<p class="producto-precio">Gs. 200.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_27">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Salvo Elixir" class="producto-imagen" src="../assets/img/productos/prod_52_1786501947.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Salvo Elixir</h3>
-<p class="producto-precio">Gs. 240.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_52">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Salvo Intense EDP" class="producto-imagen" src="../assets/img/productos/prod_51_1786501965.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Salvo Intense EDP</h3>
-<p class="producto-precio">Gs. 240.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_51">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Shaheen Gold" class="producto-imagen" src="../assets/img/productos/prod_50_1786501924.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Shaheen Gold</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_50">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="The Kingdom" class="producto-imagen" src="../assets/img/productos/prod_38_1786501884.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">The Kingdom</h3>
-<p class="producto-precio">Gs. 295.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_38">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Vulcan Baie" class="producto-imagen" src="../assets/img/productos/prod_31_1786995878.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Vulcan Baie</h3>
-<p class="producto-precio">Gs. 340.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_31">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Yara Candy" class="producto-imagen" src="../assets/img/productos/prod_25_1786502149.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Yara Candy</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_25">
-                    Agregar
-                </button>
-</div>
-</div><div class="producto">
-<div class="producto-imagen-wrap">
-<span class="producto-badge badge-oferta">Últimos!</span>
-<img alt="Yara Moi" class="producto-imagen" src="../assets/img/productos/prod_24_1786502109.jpeg"/>
-</div>
-<div class="producto-detalles">
-<h3 class="producto-titulo">Yara Moi</h3>
-<p class="producto-precio">Gs. 250.000</p>
-<p class="producto-stock"><i class="bi bi-check-circle"></i> 1 disponibles</p>
-<button class="producto-agregar" id="prod_24">
-                    Agregar
-                </button>
-</div>
-</div></div>
-</main>
-</div>
+                    </li>
+                                        <li>
+                        <button id="cat_5" class="boton-menu boton-categoria">
+                            <i class="bi bi-hand-index-thumb"></i> Perfumes hombre                        </button>
+                    </li>
+                                        <li>
+                        <button id="cat_6" class="boton-menu boton-categoria">
+                            <i class="bi bi-hand-index-thumb"></i> Perfumes mujer                        </button>
+                    </li>
+                                        <li>
+                        <button id="cat_7" class="boton-menu boton-categoria">
+                            <i class="bi bi-hand-index-thumb"></i> Esencias                        </button>
+                    </li>
+                                        <li>
+                        <button id="cat_8" class="boton-menu boton-categoria">
+                            <i class="bi bi-hand-index-thumb"></i> Accesorios                        </button>
+                    </li>
+                                        <li>
+                        <a class="boton-menu boton-carrito" href="./carrito.html">
+                            <i class="bi bi-cart-fill"></i> Carrito
+                            <span id="numerito" class="numerito">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+        <footer>
+            <p class="texto-footer">© 2025 ARX Parfums</p>
+        </footer>
+    </aside>
+
+    <main>
+        <h2 class="titulo-principal" id="titulo-principal">Todos los productos</h2>
+
+        <div class="barra-herramientas">
+            <div class="buscador-wrap">
+                <i class="bi bi-search buscador-icono"></i>
+                <input type="text" id="buscador" class="buscador" placeholder="Buscar producto...">
+            </div>
+            <select id="ordenar" class="ordenar-select">
+                <option value="default">Ordenar por</option>
+                <option value="menor">Precio: menor a mayor</option>
+                <option value="mayor">Precio: mayor a menor</option>
+                <option value="az">Nombre: A → Z</option>
+                <option value="za">Nombre: Z → A</option>
+            </select>
+        </div>
+        <p class="contador-productos" id="contador-productos">Mostrando 0 productos</p>
+
+        <div id="contenedor-productos" class="contenedor-productos"></div>
+    </main>
+
+</div>
+
 <!-- Lightbox -->
 <div id="lightbox">
-<button id="lightbox-cerrar">×</button>
-<img alt="" id="lightbox-img" src=""/>
+    <button id="lightbox-cerrar">&times;</button>
+    <img id="lightbox-img" src="" alt="">
 </div>
+
 <!-- Carrito flotante -->
-<a class="carrito-flotante" href="./carrito.php" id="carrito-flotante">
-<i class="bi bi-cart-fill"></i>
-<span class="numerito-flotante" id="numerito-flotante">0</span>
+<a href="./carrito.html" class="carrito-flotante" id="carrito-flotante">
+    <i class="bi bi-cart-fill"></i>
+    <span class="numerito-flotante" id="numerito-flotante">0</span>
 </a>
 
-
-
-
-
-<style id="demo-css">
-#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
- color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
- box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
-#demoBadge b{color:#fff;font-weight:700}
-#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
- background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
- font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
- transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
-#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-</style>
-<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
-<div id="demoToast"></div>
+<script src="https://cdn.jsdelivr.net/npm/toastify-js"></script>
+<script src="./js/main.js"></script>
+<script src="./js/menu.js"></script>
 <script>
-(function(){
-  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../";
-  var tEl=document.getElementById('demoToast'), tm;
-  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
-  function allowed(href){
-    if(!href) return false;
-    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
-    var clean=href.split('#')[0].split('?')[0];
-    if(clean==='') return true;
-    return KNOWN.some(function(k){ return clean.endsWith(k); });
-  }
-  document.addEventListener('click',function(e){
-    var a=e.target.closest&&e.target.closest('a');
-    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
-    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
-    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
-  },true);
-  document.addEventListener('submit',function(e){
-    e.preventDefault();
-    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
-    toast('Formulario deshabilitado en la versión demostrativa.');
-  },true);
-})();
+    const lightbox       = document.getElementById("lightbox");
+    const lightboxImg    = document.getElementById("lightbox-img");
+    const lightboxCerrar = document.getElementById("lightbox-cerrar");
+    let zoom = false;
+
+    document.addEventListener("click", (e) => {
+        if (e.target.classList.contains("producto-imagen")) {
+            lightboxImg.src = e.target.src;
+            lightboxImg.style.transform = "scale(1)";
+            zoom = false;
+            lightbox.style.display = "flex";
+            document.body.style.overflow = "hidden";
+        }
+    });
+
+    lightboxImg.addEventListener("click", (e) => {
+        e.stopPropagation();
+        zoom = !zoom;
+        lightboxImg.style.transform = zoom ? "scale(2)" : "scale(1)";
+        lightboxImg.style.cursor    = zoom ? "zoom-out" : "zoom-in";
+    });
+
+    lightboxCerrar.addEventListener("click", cerrarLightbox);
+    lightbox.addEventListener("click", cerrarLightbox);
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") cerrarLightbox(); });
+
+    function cerrarLightbox() {
+        lightbox.style.display = "none";
+        document.body.style.overflow = "";
+        zoom = false;
+    }
 </script>
-</body></html>
+
+<style>#volverSis{position:fixed;left:16px;bottom:16px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:10px 18px;font:700 13px/1 system-ui,sans-serif;
+ text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.4)}</style>
+<a id="volverSis" href="../index.html">← Volver al sistema</a>
+
+</body>
+</html>
