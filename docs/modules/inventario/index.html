@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Inventario · ARX Parfums</title>
+<link href="../../assets/img/logo.jpg" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/estilos.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-layout">
+<!-- Menu movil: el CSS los esconde en la computadora -->
+<button aria-label="Menu" class="menu-toggle" id="menuToggle">☰</button>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="sidebar">
+<!-- Marca -->
+<div class="sidebar-brand">
+<img alt="ARX Parfums" src="../../assets/img/logo.jpg"/>
+<div>
+<span class="marca-nombre">ARX</span>
+<span class="marca-sub">PARFUMS</span>
+</div>
+</div>
+<!-- Navegacion -->
+<nav class="nav-grupo">
+<div class="nav-titulo">Principal</div>
+<a class="nav-item" href="../../index.html">
+<span class="nav-icono">◈</span> Dashboard
+        </a>
+<a class="nav-item" href="../../modules/ventas/pos.html">
+<span class="nav-icono">⊕</span> Punto de venta
+        </a>
+<a class="nav-item" href="../../modules/cotizaciones/index.html">
+<span class="nav-icono">◷</span> Cotizaciones
+</a>
+<a class="nav-item" href="../../modules/caja/index.html">
+<span class="nav-icono">◻</span> Caja
+        </a>
+<div class="nav-titulo">Clientes</div>
+<a class="nav-item" href="../../modules/clientes/index.html">
+<span class="nav-icono">◎</span> Clientes
+        </a>
+<a class="nav-item" href="../../modules/cuotas/index.html">
+<span class="nav-icono">◐</span> Cuotas
+        </a>
+<div class="nav-titulo">Inventario</div>
+<a class="nav-item activo" href="../../modules/inventario/index.html">
+<span class="nav-icono">◫</span> Productos
+        </a>
+<a class="nav-item" href="../../modules/proveedores/index.html">
+<span class="nav-icono">◉</span> Proveedores
+        </a>
+<a class="nav-item" href="../../modules/compras/index.html">
+<span class="nav-icono">◈</span> Compras
+        </a>
+<div class="nav-titulo">Negocio</div>
+<a class="nav-item" href="../../modules/reportes/index.html">
+<span class="nav-icono">◧</span> Reportes
+        </a>
+<a class="nav-item" href="../../modules/contabilidad/index.html">
+<span class="nav-icono">◨</span> Contabilidad
+        </a>
+<a class="nav-item" href="../../modules/auditoria/index.html">
+<span class="nav-icono">◬</span> Auditoría
+        </a>
+<a class="nav-item" href="../../modules/usuarios/index.html">
+<span class="nav-icono">◯</span> Usuarios
+        </a>
+<a class="nav-item" href="../../modules/respaldo/index.html">
+<span class="nav-icono">⤓</span> Respaldo
+        </a>
+</nav>
+<!-- Footer -->
+<div class="sidebar-footer">
+<div class="usuario-chip">
+<div class="usuario-avatar">A</div>
+<div>
+<div class="usuario-nombre">Administrador</div>
+<div class="usuario-rol">Administrador</div>
+</div>
+</div>
+<a class="link-salir" href="../../login.html">Cerrar sesión</a>
+</div>
+</aside><div class="contenido">
+<div class="topbar">
+<div>
+<h1>Inventario</h1>
+<div class="topbar-sub">34 producto(s) activos</div>
+</div>
+<button class="btn btn-dorado" onclick="document.getElementById('modalProducto').style.display='flex'">+ Nuevo producto</button>
+</div>
+<div class="main-area">
+<div class="panel">
+<div class="panel-body" style="padding:0;">
+<table>
+<thead>
+<tr><th>Codigo</th><th>Producto</th><th>Categoria</th><th>Costo</th><th>Venta</th><th>Stock</th><th></th></tr>
+</thead>
+<tbody>
+<tr>
+<td>PERF-H009</td>
+<td>9pm Afnan</td>
+<td>Perfumes hombre</td>
+<td>Gs. 160.000</td>
+<td>Gs. 290.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=41" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H004</td>
+<td>Al Fursan Unlimited</td>
+<td>Perfumes hombre</td>
+<td>Gs. 135.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=36" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M008</td>
+<td>Al Fursan Unlimited (Mujer)</td>
+<td>Perfumes mujer</td>
+<td>Gs. 135.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=26" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H005</td>
+<td>Al Fursan Untamed</td>
+<td>Perfumes hombre</td>
+<td>Gs. 135.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=37" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M004</td>
+<td>Ameerat Al Arab</td>
+<td>Perfumes mujer</td>
+<td>Gs. 130.000</td>
+<td>Gs. 220.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=22" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M011</td>
+<td>Bade'e Amethyst</td>
+<td>Perfumes mujer</td>
+<td>Gs. 120.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            0                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=29" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M012</td>
+<td>Bade'e Honor y Glory</td>
+<td>Perfumes mujer</td>
+<td>Gs. 120.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            0                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=30" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H010</td>
+<td>CDN Intense Man</td>
+<td>Perfumes hombre</td>
+<td>Gs. 200.000</td>
+<td>Gs. 300.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=42" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H008</td>
+<td>Daring Blue</td>
+<td>Perfumes hombre</td>
+<td>Gs. 110.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=40" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M003</td>
+<td>Eclaire</td>
+<td>Perfumes mujer</td>
+<td>Gs. 180.000</td>
+<td>Gs. 280.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=21" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H017</td>
+<td>Fakhar Platin</td>
+<td>Perfumes hombre</td>
+<td>Gs. 150.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=49" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M005</td>
+<td>Habik</td>
+<td>Perfumes mujer</td>
+<td>Gs. 130.000</td>
+<td>Gs. 220.000</td>
+<td>
+                            0                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=23" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H011</td>
+<td>Hawas Fire</td>
+<td>Perfumes hombre</td>
+<td>Gs. 225.000</td>
+<td>Gs. 320.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=43" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H015</td>
+<td>Hawas Ice</td>
+<td>Perfumes hombre</td>
+<td>Gs. 230.000</td>
+<td>Gs. 350.000</td>
+<td>
+                            0                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=47" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H001</td>
+<td>Hayaati</td>
+<td>Perfumes hombre</td>
+<td>Gs. 120.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=33" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M001</td>
+<td>Hayaati Blanco</td>
+<td>Perfumes mujer</td>
+<td>Gs. 105.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=19" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M002</td>
+<td>Hayaati Florence</td>
+<td>Perfumes mujer</td>
+<td>Gs. 105.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=20" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M010</td>
+<td>Her Confession</td>
+<td>Perfumes mujer</td>
+<td>Gs. 175.000</td>
+<td>Gs. 300.000</td>
+<td>
+                            0                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=28" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H012</td>
+<td>Khamrah</td>
+<td>Perfumes hombre</td>
+<td>Gs. 155.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=44" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H007</td>
+<td>Kingsman</td>
+<td>Perfumes hombre</td>
+<td>Gs. 120.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=39" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M014</td>
+<td>Mayar Cherry</td>
+<td>Perfumes mujer</td>
+<td>Gs. 160.000</td>
+<td>Gs. 230.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=32" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H014</td>
+<td>Odyssey Go Mango</td>
+<td>Perfumes hombre</td>
+<td>Gs. 240.000</td>
+<td>Gs. 350.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=46" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H016</td>
+<td>Odyssey Home</td>
+<td>Perfumes hombre</td>
+<td>Gs. 140.000</td>
+<td>Gs. 240.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=48" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H002</td>
+<td>Odyssey Mandarin Sky</td>
+<td>Perfumes hombre</td>
+<td>Gs. 184.000</td>
+<td>Gs. 280.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=34" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H013</td>
+<td>Odyssey Mega</td>
+<td>Perfumes hombre</td>
+<td>Gs. 150.000</td>
+<td>Gs. 270.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=45" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H003</td>
+<td>Qaed Al Fursan</td>
+<td>Perfumes hombre</td>
+<td>Gs. 135.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=35" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M009</td>
+<td>Qimmah For Women</td>
+<td>Perfumes mujer</td>
+<td>Gs. 105.000</td>
+<td>Gs. 200.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=27" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H020</td>
+<td>Salvo Elixir</td>
+<td>Perfumes hombre</td>
+<td>Gs. 140.000</td>
+<td>Gs. 240.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=52" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H019</td>
+<td>Salvo Intense EDP</td>
+<td>Perfumes hombre</td>
+<td>Gs. 140.000</td>
+<td>Gs. 240.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=51" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H018</td>
+<td>Shaheen Gold</td>
+<td>Perfumes hombre</td>
+<td>Gs. 150.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=50" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-H006</td>
+<td>The Kingdom</td>
+<td>Perfumes hombre</td>
+<td>Gs. 177.000</td>
+<td>Gs. 295.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=38" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M013</td>
+<td>Vulcan Baie</td>
+<td>Perfumes mujer</td>
+<td>Gs. 195.000</td>
+<td>Gs. 340.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=31" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M007</td>
+<td>Yara Candy</td>
+<td>Perfumes mujer</td>
+<td>Gs. 135.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=25" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+<tr>
+<td>PERF-M006</td>
+<td>Yara Moi</td>
+<td>Perfumes mujer</td>
+<td>Gs. 135.000</td>
+<td>Gs. 250.000</td>
+<td>
+                            1                                                            <span class="badge badge-rojo" style="margin-left:6px;">Stock bajo</span>
+</td>
+<td style="text-align:right;">
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/variantes.html">Variantes</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/kardex.html">Kardex</a>
+<a class="btn btn-outline btn-sm" href="../../modules/inventario/editar.html">Editar</a>
+<a class="btn btn-outline btn-sm" href="?eliminar=24" onclick="return confirm('¿Desactivar este producto?')">Eliminar</a>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div id="modalProducto" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:50;">
+<div class="panel" style="width:460px; max-height:90vh; overflow-y:auto;">
+<div class="panel-header">
+<h3>Nuevo producto</h3>
+<span onclick="document.getElementById('modalProducto').style.display='none'" style="cursor:pointer; color:var(--texto-secundario);">×</span>
+</div>
+<div class="panel-body">
+<form method="POST">
+<input name="accion" type="hidden" value="crear"/>
+<div class="fila-2">
+<div class="campo">
+<label>Codigo</label>
+<input name="codigo" required="" type="text"/>
+</div>
+<div class="campo">
+<label>Categoria</label>
+<select name="categoria_id">
+<option value="">Sin categoria</option>
+<option value="8">Accesorios</option>
+<option value="7">Esencias</option>
+<option value="5">Perfumes hombre</option>
+<option value="6">Perfumes mujer</option>
+</select>
+</div>
+</div>
+<div class="campo">
+<label>Nombre del producto</label>
+<input name="nombre" required="" type="text"/>
+</div>
+<div class="campo">
+<label>Descripcion</label>
+<input name="descripcion" type="text"/>
+</div>
+<div class="fila-2">
+<div class="campo">
+<label>Precio costo (Gs.)</label>
+<input name="precio_costo" required="" step="0.01" type="number"/>
+</div>
+<div class="campo">
+<label>Precio venta (Gs.)</label>
+<input name="precio_venta" required="" step="0.01" type="number"/>
+</div>
+</div>
+<div class="fila-2">
+<div class="campo">
+<label>Stock inicial</label>
+<input name="stock_actual" required="" type="number" value="0"/>
+</div>
+<div class="campo">
+<label>Stock minimo (alerta)</label>
+<input name="stock_minimo" required="" type="number" value="3"/>
+</div>
+</div>
+<button class="btn btn-dorado" style="width:100%; justify-content:center;">Guardar producto</button>
+</form>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Menu movil: abre y cierra el cajon lateral en celular -->
+
+
+<style id="demo-css">
+#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
+ box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
+#demoBadge b{color:#fff;font-weight:700}
+#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
+ background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
+ font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+ transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
+  var tEl=document.getElementById('demoToast'), tm;
+  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
+  function allowed(href){
+    if(!href) return false;
+    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
+    var clean=href.split('#')[0].split('?')[0];
+    if(clean==='') return true;
+    return KNOWN.some(function(k){ return clean.endsWith(k); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
+    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
+    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    toast('Formulario deshabilitado en la versión demostrativa.');
+  },true);
+})();
+</script>
+</body></html>

@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Historial de ventas · ARX Parfums</title>
+<link href="../../assets/img/logo.jpg" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/estilos.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-layout">
+<!-- Menu movil: el CSS los esconde en la computadora -->
+<button aria-label="Menu" class="menu-toggle" id="menuToggle">☰</button>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="sidebar">
+<!-- Marca -->
+<div class="sidebar-brand">
+<img alt="ARX Parfums" src="../../assets/img/logo.jpg"/>
+<div>
+<span class="marca-nombre">ARX</span>
+<span class="marca-sub">PARFUMS</span>
+</div>
+</div>
+<!-- Navegacion -->
+<nav class="nav-grupo">
+<div class="nav-titulo">Principal</div>
+<a class="nav-item" href="../../index.html">
+<span class="nav-icono">◈</span> Dashboard
+        </a>
+<a class="nav-item activo" href="../../modules/ventas/pos.html">
+<span class="nav-icono">⊕</span> Punto de venta
+        </a>
+<a class="nav-item" href="../../modules/cotizaciones/index.html">
+<span class="nav-icono">◷</span> Cotizaciones
+</a>
+<a class="nav-item" href="../../modules/caja/index.html">
+<span class="nav-icono">◻</span> Caja
+        </a>
+<div class="nav-titulo">Clientes</div>
+<a class="nav-item" href="../../modules/clientes/index.html">
+<span class="nav-icono">◎</span> Clientes
+        </a>
+<a class="nav-item" href="../../modules/cuotas/index.html">
+<span class="nav-icono">◐</span> Cuotas
+        </a>
+<div class="nav-titulo">Inventario</div>
+<a class="nav-item" href="../../modules/inventario/index.html">
+<span class="nav-icono">◫</span> Productos
+        </a>
+<a class="nav-item" href="../../modules/proveedores/index.html">
+<span class="nav-icono">◉</span> Proveedores
+        </a>
+<a class="nav-item" href="../../modules/compras/index.html">
+<span class="nav-icono">◈</span> Compras
+        </a>
+<div class="nav-titulo">Negocio</div>
+<a class="nav-item" href="../../modules/reportes/index.html">
+<span class="nav-icono">◧</span> Reportes
+        </a>
+<a class="nav-item" href="../../modules/contabilidad/index.html">
+<span class="nav-icono">◨</span> Contabilidad
+        </a>
+<a class="nav-item" href="../../modules/auditoria/index.html">
+<span class="nav-icono">◬</span> Auditoría
+        </a>
+<a class="nav-item" href="../../modules/usuarios/index.html">
+<span class="nav-icono">◯</span> Usuarios
+        </a>
+<a class="nav-item" href="../../modules/respaldo/index.html">
+<span class="nav-icono">⤓</span> Respaldo
+        </a>
+</nav>
+<!-- Footer -->
+<div class="sidebar-footer">
+<div class="usuario-chip">
+<div class="usuario-avatar">A</div>
+<div>
+<div class="usuario-nombre">Administrador</div>
+<div class="usuario-rol">Administrador</div>
+</div>
+</div>
+<a class="link-salir" href="../../login.html">Cerrar sesión</a>
+</div>
+</aside><div class="contenido">
+<div class="topbar">
+<div>
+<h1>Historial de ventas</h1>
+<div class="topbar-sub">Total del periodo: <span class="texto-dorado">Gs. 1.650.000</span></div>
+</div>
+<a class="btn btn-dorado" href="../../modules/ventas/pos.html">+ Nueva venta</a>
+</div>
+<div class="main-area">
+<div class="panel">
+<div class="panel-body">
+<form class="fila-3" method="GET" style="align-items:end;">
+<div class="campo mt-0">
+<label>Desde</label>
+<input name="desde" type="date" value="2026-12-01"/>
+</div>
+<div class="campo mt-0">
+<label>Hasta</label>
+<input name="hasta" type="date" value="2026-12-15"/>
+</div>
+<div class="campo mt-0">
+<button class="btn btn-outline" style="width:100%; justify-content:center;">Filtrar</button>
+</div>
+</form>
+</div>
+</div>
+<div class="panel">
+<div class="panel-body" style="padding:0;">
+<table>
+<thead>
+<tr><th>Factura</th><th>Fecha</th><th>Cliente</th><th>Productos</th><th>Pago</th><th>Estado</th><th>Total</th><th></th><th></th></tr>
+</thead>
+<tbody>
+<tr>
+<td>0001-0000006</td>
+<td>15/12/2026 14:23</td>
+<td>Javier Medina</td>
+<td>
+                                                            Bade'e Honor y Glory x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Credito</td>
+<td>
+<span class="badge badge-naranja">A credito</span>
+</td>
+<td>Gs. 250.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="60"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+<tr>
+<td>0001-0000005</td>
+<td>04/12/2026 19:12</td>
+<td>ENZO LUGO</td>
+<td>
+                                                            Odyssey Mandarin Sky x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Credito</td>
+<td>
+<span class="badge badge-naranja">A credito</span>
+</td>
+<td>Gs. 280.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="59"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+<tr>
+<td>0001-0000004</td>
+<td>02/12/2026 11:12</td>
+<td>MARIELA SOSA</td>
+<td>
+                                                            Her Confession x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Credito</td>
+<td>
+<span class="badge badge-naranja">A credito</span>
+</td>
+<td>Gs. 300.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="58"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+<tr>
+<td>0001-0000003</td>
+<td>02/12/2026 10:53</td>
+<td>Sin registrar</td>
+<td>
+                                                            Hawas Ice x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Efectivo</td>
+<td>
+<span class="badge badge-verde">Pagada</span>
+</td>
+<td>Gs. 350.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="57"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+<tr>
+<td>0001-0000002</td>
+<td>02/12/2026 10:52</td>
+<td>Magdalena</td>
+<td>
+                                                            Habik x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Credito</td>
+<td>
+<span class="badge badge-naranja">A credito</span>
+</td>
+<td>Gs. 220.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="56"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+<tr>
+<td>0001-0000001</td>
+<td>01/12/2026 12:34</td>
+<td>Francisca Notario</td>
+<td>
+                                                            Bade'e Amethyst x1                                <div class="texto-2" style="font-size:11px;">1 ítem(s)</div>
+</td>
+<td>Credito</td>
+<td>
+<span class="badge badge-naranja">A credito</span>
+</td>
+<td>Gs. 250.000</td>
+<td>
+<a class="btn btn-outline btn-sm" href="../../modules/ventas/comprobante.html" target="_blank">🧾 Comprobante</a>
+</td>
+<td>
+<form method="POST" onsubmit="return confirm('¿Anular esta venta? Se repondrá el stock automáticamente.')">
+<input name="accion" type="hidden" value="anular"/>
+<input name="venta_id" type="hidden" value="55"/>
+<button class="btn btn-outline btn-sm">Anular</button>
+</form>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Menu movil: abre y cierra el cajon lateral en celular -->
+
+
+<style id="demo-css">
+#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
+ box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
+#demoBadge b{color:#fff;font-weight:700}
+#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
+ background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
+ font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+ transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
+  var tEl=document.getElementById('demoToast'), tm;
+  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
+  function allowed(href){
+    if(!href) return false;
+    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
+    var clean=href.split('#')[0].split('?')[0];
+    if(clean==='') return true;
+    return KNOWN.some(function(k){ return clean.endsWith(k); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
+    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
+    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    toast('Formulario deshabilitado en la versión demostrativa.');
+  },true);
+})();
+</script>
+</body></html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Auditoria · ARX Parfums</title>
+<link href="../../assets/img/logo.jpg" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/estilos.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-layout">
+<!-- Menu movil: el CSS los esconde en la computadora -->
+<button aria-label="Menu" class="menu-toggle" id="menuToggle">☰</button>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="sidebar">
+<!-- Marca -->
+<div class="sidebar-brand">
+<img alt="ARX Parfums" src="../../assets/img/logo.jpg"/>
+<div>
+<span class="marca-nombre">ARX</span>
+<span class="marca-sub">PARFUMS</span>
+</div>
+</div>
+<!-- Navegacion -->
+<nav class="nav-grupo">
+<div class="nav-titulo">Principal</div>
+<a class="nav-item" href="../../index.html">
+<span class="nav-icono">◈</span> Dashboard
+        </a>
+<a class="nav-item" href="../../modules/ventas/pos.html">
+<span class="nav-icono">⊕</span> Punto de venta
+        </a>
+<a class="nav-item" href="../../modules/cotizaciones/index.html">
+<span class="nav-icono">◷</span> Cotizaciones
+</a>
+<a class="nav-item" href="../../modules/caja/index.html">
+<span class="nav-icono">◻</span> Caja
+        </a>
+<div class="nav-titulo">Clientes</div>
+<a class="nav-item" href="../../modules/clientes/index.html">
+<span class="nav-icono">◎</span> Clientes
+        </a>
+<a class="nav-item" href="../../modules/cuotas/index.html">
+<span class="nav-icono">◐</span> Cuotas
+        </a>
+<div class="nav-titulo">Inventario</div>
+<a class="nav-item" href="../../modules/inventario/index.html">
+<span class="nav-icono">◫</span> Productos
+        </a>
+<a class="nav-item" href="../../modules/proveedores/index.html">
+<span class="nav-icono">◉</span> Proveedores
+        </a>
+<a class="nav-item" href="../../modules/compras/index.html">
+<span class="nav-icono">◈</span> Compras
+        </a>
+<div class="nav-titulo">Negocio</div>
+<a class="nav-item" href="../../modules/reportes/index.html">
+<span class="nav-icono">◧</span> Reportes
+        </a>
+<a class="nav-item" href="../../modules/contabilidad/index.html">
+<span class="nav-icono">◨</span> Contabilidad
+        </a>
+<a class="nav-item activo" href="../../modules/auditoria/index.html">
+<span class="nav-icono">◬</span> Auditoría
+        </a>
+<a class="nav-item" href="../../modules/usuarios/index.html">
+<span class="nav-icono">◯</span> Usuarios
+        </a>
+<a class="nav-item" href="../../modules/respaldo/index.html">
+<span class="nav-icono">⤓</span> Respaldo
+        </a>
+</nav>
+<!-- Footer -->
+<div class="sidebar-footer">
+<div class="usuario-chip">
+<div class="usuario-avatar">A</div>
+<div>
+<div class="usuario-nombre">Administrador</div>
+<div class="usuario-rol">Administrador</div>
+</div>
+</div>
+<a class="link-salir" href="../../login.html">Cerrar sesión</a>
+</div>
+</aside><div class="contenido">
+<div class="topbar">
+<div>
+<h1>Auditoria del sistema</h1>
+<div class="topbar-sub">6 registro(s) encontrados · Maximo 500 por consulta</div>
+</div>
+</div>
+<div class="main-area">
+<div class="panel">
+<div class="panel-body">
+<form method="GET">
+<div class="fila-3" style="align-items:end;">
+<div class="campo mt-0">
+<label>Buscar</label>
+<input name="q" placeholder="Usuario, accion, detalle..." type="text" value=""/>
+</div>
+<div class="campo mt-0">
+<label>Tabla</label>
+<select name="tabla">
+<option value="">Todas</option>
+<option value="clientes">clientes</option>
+<option value="producto_variantes">producto_variantes</option>
+<option value="productos">productos</option>
+<option value="usuarios">usuarios</option>
+<option value="ventas">ventas</option>
+</select>
+</div>
+<div class="campo mt-0">
+<label>Desde</label>
+<input name="desde" type="date" value="2026-12-15"/>
+</div>
+<div class="campo mt-0">
+<label>Hasta</label>
+<input name="hasta" type="date" value="2026-12-15"/>
+</div>
+<div class="campo mt-0">
+<button class="btn btn-outline" style="width:100%; justify-content:center;">Filtrar</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<div class="panel">
+<div class="panel-body" style="padding:0;">
+<table>
+<thead>
+<tr><th>Fecha / Hora</th><th>Usuario</th><th>Accion</th><th>Tabla</th><th>ID registro</th><th>Detalle</th><th>IP</th></tr>
+</thead>
+<tbody>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 09:10:14</td>
+<td>admin</td>
+<td>
+<span class="badge badge-verde">login</span>
+</td>
+<td>usuarios</td>
+<td>1</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Inicio de sesion</td>
+<td style="font-size:11px; color:var(--texto-secundario);">127.0.0.1</td>
+</tr>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 09:02:27</td>
+<td>admin</td>
+<td>
+<span class="badge badge-verde">login</span>
+</td>
+<td>usuarios</td>
+<td>1</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Inicio de sesion</td>
+<td style="font-size:11px; color:var(--texto-secundario);">127.0.0.1</td>
+</tr>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 17:14:26</td>
+<td>Soporte</td>
+<td>
+<span class="badge badge-verde">login</span>
+</td>
+<td>usuarios</td>
+<td>5</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Inicio de sesion</td>
+<td style="font-size:11px; color:var(--texto-secundario);">181.120.9.224</td>
+</tr>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 14:23:47</td>
+<td>Barberia</td>
+<td>
+<span class="badge badge-verde">crear</span>
+</td>
+<td>ventas</td>
+<td>60</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Venta 0001-0000006 por 250000 (credito)</td>
+<td style="font-size:11px; color:var(--texto-secundario);">181.123.16.181</td>
+</tr>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 14:23:47</td>
+<td>Barberia</td>
+<td>
+<span class="badge badge-verde">crear</span>
+</td>
+<td>clientes</td>
+<td>18</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Cliente creado desde el POS: Javier Medina</td>
+<td style="font-size:11px; color:var(--texto-secundario);">181.123.16.181</td>
+</tr>
+<tr>
+<td style="white-space:nowrap;">15/12/2026 14:22:46</td>
+<td>Barberia</td>
+<td>
+<span class="badge badge-verde">login</span>
+</td>
+<td>usuarios</td>
+<td>4</td>
+<td style="font-size:12px; max-width:280px; word-break:break-word;">Inicio de sesion</td>
+<td style="font-size:11px; color:var(--texto-secundario);">181.123.16.181</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Menu movil: abre y cierra el cajon lateral en celular -->
+
+
+<style id="demo-css">
+#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
+ box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
+#demoBadge b{color:#fff;font-weight:700}
+#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
+ background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
+ font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+ transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
+  var tEl=document.getElementById('demoToast'), tm;
+  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
+  function allowed(href){
+    if(!href) return false;
+    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
+    var clean=href.split('#')[0].split('?')[0];
+    if(clean==='') return true;
+    return KNOWN.some(function(k){ return clean.endsWith(k); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
+    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
+    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    toast('Formulario deshabilitado en la versión demostrativa.');
+  },true);
+})();
+</script>
+</body></html>

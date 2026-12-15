@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Reportes · ARX Parfums</title>
+<link href="../../assets/img/logo.jpg" rel="icon"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="../../assets/css/estilos.css" rel="stylesheet"/>
+<link href="../../assets/css/responsive.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="app-layout">
+<!-- Menu movil: el CSS los esconde en la computadora -->
+<button aria-label="Menu" class="menu-toggle" id="menuToggle">☰</button>
+<div class="menu-backdrop" id="menuBackdrop"></div>
+<aside class="sidebar">
+<!-- Marca -->
+<div class="sidebar-brand">
+<img alt="ARX Parfums" src="../../assets/img/logo.jpg"/>
+<div>
+<span class="marca-nombre">ARX</span>
+<span class="marca-sub">PARFUMS</span>
+</div>
+</div>
+<!-- Navegacion -->
+<nav class="nav-grupo">
+<div class="nav-titulo">Principal</div>
+<a class="nav-item" href="../../index.html">
+<span class="nav-icono">◈</span> Dashboard
+        </a>
+<a class="nav-item" href="../../modules/ventas/pos.html">
+<span class="nav-icono">⊕</span> Punto de venta
+        </a>
+<a class="nav-item" href="../../modules/cotizaciones/index.html">
+<span class="nav-icono">◷</span> Cotizaciones
+</a>
+<a class="nav-item" href="../../modules/caja/index.html">
+<span class="nav-icono">◻</span> Caja
+        </a>
+<div class="nav-titulo">Clientes</div>
+<a class="nav-item" href="../../modules/clientes/index.html">
+<span class="nav-icono">◎</span> Clientes
+        </a>
+<a class="nav-item" href="../../modules/cuotas/index.html">
+<span class="nav-icono">◐</span> Cuotas
+        </a>
+<div class="nav-titulo">Inventario</div>
+<a class="nav-item" href="../../modules/inventario/index.html">
+<span class="nav-icono">◫</span> Productos
+        </a>
+<a class="nav-item" href="../../modules/proveedores/index.html">
+<span class="nav-icono">◉</span> Proveedores
+        </a>
+<a class="nav-item" href="../../modules/compras/index.html">
+<span class="nav-icono">◈</span> Compras
+        </a>
+<div class="nav-titulo">Negocio</div>
+<a class="nav-item activo" href="../../modules/reportes/index.html">
+<span class="nav-icono">◧</span> Reportes
+        </a>
+<a class="nav-item" href="../../modules/contabilidad/index.html">
+<span class="nav-icono">◨</span> Contabilidad
+        </a>
+<a class="nav-item" href="../../modules/auditoria/index.html">
+<span class="nav-icono">◬</span> Auditoría
+        </a>
+<a class="nav-item" href="../../modules/usuarios/index.html">
+<span class="nav-icono">◯</span> Usuarios
+        </a>
+<a class="nav-item" href="../../modules/respaldo/index.html">
+<span class="nav-icono">⤓</span> Respaldo
+        </a>
+</nav>
+<!-- Footer -->
+<div class="sidebar-footer">
+<div class="usuario-chip">
+<div class="usuario-avatar">A</div>
+<div>
+<div class="usuario-nombre">Administrador</div>
+<div class="usuario-rol">Administrador</div>
+</div>
+</div>
+<a class="link-salir" href="../../login.html">Cerrar sesión</a>
+</div>
+</aside><div class="contenido">
+<div class="print-header">
+<div class="ph-titulo">ARX PARFUMS — Reporte de gestión</div>
+<div class="ph-sub">
+        Del 01/12/2026 al 15/12/2026        · Generado el 15/12/2026 09:10    </div>
+</div>
+<div class="topbar">
+<div>
+<h1>Reportes</h1>
+<div class="topbar-sub">
+            01/12/2026 — 15/12/2026        </div>
+</div>
+<div class="topbar-acciones no-print">
+<button class="btn btn-outline" onclick="window.print()">⎙ Imprimir</button>
+</div>
+</div>
+<div class="main-area">
+<!-- Filtro -->
+<div class="panel no-print">
+<div class="panel-body">
+<form class="fila-4" method="GET" style="align-items:end;">
+<div class="campo mt-0">
+<label>Desde</label>
+<input name="desde" type="date" value="2026-12-01"/>
+</div>
+<div class="campo mt-0">
+<label>Hasta</label>
+<input name="hasta" type="date" value="2026-12-15"/>
+</div>
+<div class="campo mt-0">
+<button class="btn btn-outline w-full" style="justify-content:center;">Aplicar</button>
+</div>
+</form>
+</div>
+</div>
+<!-- KPIs -->
+<div class="grid-kpi">
+<div class="kpi-card">
+<div class="kpi-label">Vendido</div>
+<div class="kpi-valor">Gs. 1.650.000</div>
+<div class="kpi-detalle">6 venta(s)</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Ganancia bruta</div>
+<div class="kpi-valor">Gs. 691.000</div>
+<div class="kpi-detalle">margen 41.9%</div>
+</div>
+<div class="kpi-card" style="border-color: rgba(232,200,115,.35);">
+<div class="kpi-label">Ganancia neta</div>
+<div class="kpi-valor texto-verde">
+                Gs. 691.000            </div>
+<div class="kpi-detalle">después de todos los gastos</div>
+</div>
+<div class="kpi-card">
+<div class="kpi-label">Ticket promedio</div>
+<div class="kpi-valor">Gs. 275.000</div>
+</div>
+</div>
+<!-- Cómo se llega a la ganancia -->
+<div class="panel">
+<div class="panel-header">
+<h3>De dónde sale la ganancia</h3>
+</div>
+<div class="panel-body">
+<table style="width:100%;">
+<tbody>
+<tr>
+<td>Vendido</td>
+<td style="text-align:right;">Gs. 1.650.000</td>
+</tr>
+<tr>
+<td>− Costo de la mercadería</td>
+<td class="texto-rojo" style="text-align:right;">
+                            − Gs. 959.000                        </td>
+</tr>
+<tr style="border-top:1px solid #2a2a2a;">
+<td><strong>= Ganancia bruta</strong></td>
+<td style="text-align:right;">
+<strong>Gs. 691.000</strong>
+</td>
+</tr>
+<tr>
+<td>− Gastos</td>
+<td class="texto-rojo" style="text-align:right;">
+                            − Gs. 0                        </td>
+</tr>
+<tr style="border-top:2px solid #2a2a2a;">
+<td><strong style="font-size:15px;">= GANANCIA NETA</strong></td>
+<td style="text-align:right;">
+<strong class="texto-verde" style="font-size:18px;">
+                                Gs. 691.000                            </strong>
+</td>
+</tr>
+</tbody>
+</table>
+<div style="margin-top:16px; padding:12px 14px; background:#1b1b1b;
+                        border-left:3px solid #e8c873; border-radius:6px;">
+<div class="texto-2" style="font-size:12.5px; line-height:1.6;">
+                    Entró plata de verdad en el período:
+                    <strong class="texto-dorado">Gs. 795.000</strong>.
+                                            Te quedan <strong>Gs. 855.000</strong> por cobrar
+                        en la calle (créditos).
+                                        <br/>
+                    La ganancia y la plata que entró <strong>no son lo mismo</strong>:
+                    una venta a crédito ya es ganancia, pero todavía no es plata en la mano.
+                </div>
+</div>
+</div>
+</div>
+<!-- Ventas por día -->
+<div class="panel" style="margin-top:20px;">
+<div class="panel-header"><h3>Ventas por día</h3></div>
+<div class="panel-body">
+<div style="margin-bottom:10px;">
+<div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+<span>01/12                        <span class="texto-2">· 1 venta(s)</span>
+</span>
+<strong>Gs. 250.000</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:28.735632183908%;"></div>
+</div>
+</div>
+<div style="margin-bottom:10px;">
+<div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+<span>02/12                        <span class="texto-2">· 3 venta(s)</span>
+</span>
+<strong>Gs. 870.000</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:100%;"></div>
+</div>
+</div>
+<div style="margin-bottom:10px;">
+<div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+<span>04/12                        <span class="texto-2">· 1 venta(s)</span>
+</span>
+<strong>Gs. 280.000</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:32.183908045977%;"></div>
+</div>
+</div>
+<div style="margin-bottom:10px;">
+<div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+<span>15/12                        <span class="texto-2">· 1 venta(s)</span>
+</span>
+<strong>Gs. 250.000</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:28.735632183908%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="pos-layout" style="grid-template-columns: 1.3fr 0.7fr; margin-top:20px;">
+<!-- Productos que MÁS GANANCIA dejan -->
+<div class="panel">
+<div class="panel-header">
+<h3>Los productos que más plata dejan</h3>
+<span class="texto-2" style="font-size:12px;">no siempre son los más vendidos</span>
+</div>
+<div class="panel-body" style="padding:0;">
+<table>
+<thead>
+<tr>
+<th>Producto</th>
+<th>Vendidos</th>
+<th>Facturado</th>
+<th>Ganancia</th>
+<th>Margen</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<strong>Bade'e Amethyst</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-M011                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 250.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 130.000</strong>
+</td>
+<td>
+<span class="badge badge-verde">
+                                    52%
+                                </span>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Bade'e Honor y Glory</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-M012                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 250.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 130.000</strong>
+</td>
+<td>
+<span class="badge badge-verde">
+                                    52%
+                                </span>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Her Confession</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-M010                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 300.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 125.000</strong>
+</td>
+<td>
+<span class="badge badge-verde">
+                                    42%
+                                </span>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Hawas Ice</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-H015                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 350.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 120.000</strong>
+</td>
+<td>
+<span class="badge badge-naranja">
+                                    34%
+                                </span>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Odyssey Mandarin Sky</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-H002                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 280.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 96.000</strong>
+</td>
+<td>
+<span class="badge badge-naranja">
+                                    34%
+                                </span>
+</td>
+</tr>
+<tr>
+<td>
+<strong>Habik</strong>
+<div class="texto-2" style="font-size:11px;">
+                                    PERF-M005                                </div>
+</td>
+<td>1</td>
+<td class="nowrap">Gs. 220.000</td>
+<td class="nowrap">
+<strong class="texto-verde">Gs. 90.000</strong>
+</td>
+<td>
+<span class="badge badge-verde">
+                                    41%
+                                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Medios de pago -->
+<div class="panel">
+<div class="panel-header"><h3>Cómo te pagan</h3></div>
+<div class="panel-body">
+<div style="margin-bottom:12px;">
+<div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+<span>
+                            Efectivo                            <span class="texto-2" style="font-size:11px;">· 1</span>
+</span>
+<strong>21%</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:21.212121212121%;"></div>
+</div>
+<div class="texto-2" style="font-size:11px; margin-top:3px;">
+                        Gs. 350.000                    </div>
+</div>
+<div style="margin-bottom:12px;">
+<div style="display:flex; justify-content:space-between; font-size:13px; margin-bottom:4px;">
+<span>
+                            Credito                            <span class="texto-2" style="font-size:11px;">· 5</span>
+</span>
+<strong>79%</strong>
+</div>
+<div class="progreso-cuotas">
+<div class="progreso-cuotas-relleno" style="width:78.787878787879%;"></div>
+</div>
+<div class="texto-2" style="font-size:11px; margin-top:3px;">
+                        Gs. 1.300.000                    </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Mejores clientes -->
+<div class="panel" style="margin-top:20px;">
+<div class="panel-header"><h3>Mejores clientes</h3></div>
+<div class="panel-body" style="padding:0;">
+<table>
+<thead>
+<tr><th>Cliente</th><th>Compras</th><th>Total</th></tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MARIELA SOSA</strong></td>
+<td>1</td>
+<td class="nowrap">Gs. 300.000</td>
+</tr>
+<tr>
+<td><strong>ENZO LUGO</strong></td>
+<td>1</td>
+<td class="nowrap">Gs. 280.000</td>
+</tr>
+<tr>
+<td><strong>Javier Medina</strong></td>
+<td>1</td>
+<td class="nowrap">Gs. 250.000</td>
+</tr>
+<tr>
+<td><strong>Francisca Notario</strong></td>
+<td>1</td>
+<td class="nowrap">Gs. 250.000</td>
+</tr>
+<tr>
+<td><strong>Magdalena</strong></td>
+<td>1</td>
+<td class="nowrap">Gs. 220.000</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Menu movil: abre y cierra el cajon lateral en celular -->
+
+
+<style id="demo-css">
+#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
+ box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
+#demoBadge b{color:#fff;font-weight:700}
+#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
+ background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
+ font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+ transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
+  var tEl=document.getElementById('demoToast'), tm;
+  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
+  function allowed(href){
+    if(!href) return false;
+    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
+    var clean=href.split('#')[0].split('?')[0];
+    if(clean==='') return true;
+    return KNOWN.some(function(k){ return clean.endsWith(k); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
+    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
+    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    toast('Formulario deshabilitado en la versión demostrativa.');
+  },true);
+})();
+</script>
+</body></html>

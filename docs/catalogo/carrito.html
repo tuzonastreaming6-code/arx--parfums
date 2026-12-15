@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ARX Parfums — Carrito</title>
+<link href="../assets/img/logo.jpg" rel="icon"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.9.1/font/bootstrap-icons.css" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/toastify-js/src/toastify.min.css" rel="stylesheet"/>
+<link href="./css/main.css" rel="stylesheet"/>
+</head>
+<body>
+<div class="wrapper">
+<header class="header-mobile">
+<h1 class="logo">ARX <span style="font-size:.6em;letter-spacing:.2em;">PARFUMS</span></h1>
+<button class="open-menu" id="open-menu">
+<i class="bi bi-list"></i>
+</button>
+</header>
+<aside>
+<button class="close-menu" id="close-menu">
+<i class="bi bi-x"></i>
+</button>
+<div>
+<header>
+<div class="sidebar-logo-wrap">
+<img alt="ARX Parfums" src="../assets/img/logo.jpg"/>
+<div>
+<h1 class="logo">ARX</h1>
+<span class="logo-sub">PARFUMS</span>
+</div>
+</div>
+</header>
+<nav>
+<ul class="menu">
+<li>
+<a class="boton-menu" href="./tienda.php">
+<i class="bi bi-arrow-return-left"></i> Seguir comprando
+                        </a>
+</li>
+<li>
+<a class="boton-menu active boton-carrito" href="./carrito.php">
+<i class="bi bi-cart-fill"></i> Carrito
+                            <span class="numerito" id="numerito">0</span>
+</a>
+</li>
+</ul>
+</nav>
+</div>
+<footer>
+<p class="texto-footer">© 2025 ARX Parfums</p>
+</footer>
+</aside>
+<main>
+<h2 class="titulo-principal">Tu carrito</h2>
+<div class="contenedor-carrito">
+<p class="carrito-vacio" id="carrito-vacio">
+                Tu carrito está vacío. <i class="bi bi-emoji-frown"></i><br/><br/>
+<a href="./tienda.php" style="color:inherit; text-decoration:underline;">
+                    Ir a la tienda
+                </a>
+</p>
+<div class="carrito-productos disabled" id="carrito-productos"></div>
+<div class="carrito-acciones disabled" id="carrito-acciones">
+<button class="carrito-acciones-vaciar" id="carrito-acciones-vaciar">
+<i class="bi bi-trash"></i> Vaciar carrito
+                </button>
+<div class="carrito-acciones-derecha">
+<div class="carrito-acciones-total">
+<p>Total:</p>
+<p id="total">Gs. 0</p>
+</div>
+<button class="carrito-acciones-comprar" id="carrito-acciones-comprar">
+                        Comprar ahora <i class="bi bi-bag-check"></i>
+</button>
+</div>
+</div>
+<p class="carrito-comprado disabled" id="carrito-comprado">
+                ¡Muchas gracias! Te contactaremos por WhatsApp. <i class="bi bi-emoji-laughing"></i>
+</p>
+</div>
+</main>
+</div>
+
+
+
+
+
+<style id="demo-css">
+#demoBadge{position:fixed;left:14px;bottom:14px;z-index:99999;background:rgba(20,18,22,.92);
+ color:#e8c873;border:1px solid #c9a24b;border-radius:30px;padding:8px 16px;font:600 13px/1 Inter,system-ui,sans-serif;
+ box-shadow:0 6px 20px rgba(0,0,0,.4);letter-spacing:.3px}
+#demoBadge b{color:#fff;font-weight:700}
+#demoToast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%) translateY(20px);z-index:99999;
+ background:#1a1620;color:#f0e6d0;border:1px solid #c9a24b;border-radius:12px;padding:12px 20px;
+ font:500 14px/1.3 Inter,system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.5);opacity:0;pointer-events:none;
+ transition:opacity .25s, transform .25s;max-width:80vw;text-align:center}
+#demoToast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+<div id="demoBadge">● Demo navegable · <b>ARX Parfums</b></div>
+<div id="demoToast"></div>
+<script>
+(function(){
+  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../";
+  var tEl=document.getElementById('demoToast'), tm;
+  function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
+  function allowed(href){
+    if(!href) return false;
+    if(href.indexOf('http')===0||href.charAt(0)==='#') return true;
+    var clean=href.split('#')[0].split('?')[0];
+    if(clean==='') return true;
+    return KNOWN.some(function(k){ return clean.endsWith(k); });
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a');
+    if(a){ var h=a.getAttribute('href'); if(h&&h.indexOf('http')!==0&&h.charAt(0)!=='#'&&!allowed(h)){ e.preventDefault(); toast('Versión demostrativa: usá el menú lateral para navegar.'); } return; }
+    var b=e.target.closest&&e.target.closest("button, input[type=submit], input[type=button], .boton-agregar, .btn-cobrar");
+    if(b){ e.preventDefault(); toast('Acción deshabilitada en la demo (solo navegación).'); }
+  },true);
+  document.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    toast('Formulario deshabilitado en la versión demostrativa.');
+  },true);
+})();
+</script>
+</body></html>
