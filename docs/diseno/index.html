@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARX Parfums — Documentación de Diseño (Entrega 3)</title>
+<link rel="icon" href="../assets/img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1b1a1f;--muted:#6b6760;--gold:#b2863a;--gold2:#d8b45a;--bg:#f7f4ef;--card:#ffffff;--line:#e6e0d6;--dark:#17151a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,system-ui,sans-serif}
+h1,h2,h3,h4{font-family:Inter,sans-serif;line-height:1.25;color:var(--dark)}
+.serif{font-family:'Cormorant Garamond',serif}
+a{color:var(--gold)}
+code{background:#f0ebe2;padding:1px 6px;border-radius:5px;font-size:.9em}
+/* layout */
+.wrap{display:flex;min-height:100vh}
+nav.side{position:sticky;top:0;align-self:flex-start;width:270px;height:100vh;overflow:auto;
+ background:var(--dark);color:#e9e4da;padding:22px 16px;flex:none}
+nav.side .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+nav.side .brand img{width:46px;height:46px;border-radius:50%;border:1px solid var(--gold)}
+nav.side .brand b{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--gold2);letter-spacing:1px}
+nav.side .sub{font-size:11px;color:#9a948a;letter-spacing:2px;text-transform:uppercase;margin:2px 0 18px}
+nav.side a{display:block;color:#cfc9be;text-decoration:none;font-size:14px;padding:8px 12px;border-radius:8px;margin:2px 0}
+nav.side a:hover{background:rgba(216,180,90,.12);color:#fff}
+nav.side a .n{display:inline-block;width:22px;color:var(--gold2);font-weight:700}
+nav.side .back{margin-top:18px;border-top:1px solid #2a2730;padding-top:14px}
+nav.side .back a{color:var(--gold2)}
+main{flex:1;min-width:0;max-width:980px;margin:0 auto;padding:42px 40px 120px}
+header.top{border-bottom:3px solid var(--gold);padding-bottom:22px;margin-bottom:10px}
+header.top .k{font-size:13px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:600}
+header.top h1{font-size:40px;margin:.15em 0 .1em}
+header.top p{color:var(--muted);margin:.2em 0}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;background:var(--card);border:1px solid var(--line);
+ border-radius:12px;padding:16px 20px;margin:18px 0 10px;font-size:14px}
+.meta b{color:var(--dark)}
+.note{background:#fff8e8;border:1px solid #e9d08a;border-radius:10px;padding:12px 16px;font-size:14px;color:#6b5a2a;margin:16px 0}
+section{margin:46px 0;scroll-margin-top:20px}
+section>h2{font-size:27px;border-left:5px solid var(--gold);padding-left:14px;margin-bottom:4px}
+.pts{font-size:13px;color:var(--gold);font-weight:700;letter-spacing:1px;padding-left:19px}
+h3{font-size:18px;margin:26px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:16px 0;
+ box-shadow:0 1px 3px rgba(0,0,0,.03)}
+.diagram{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0;overflow:auto}
+.diagram .cap{font-size:13px;color:var(--muted);text-align:center;margin-top:8px}
+.mermaid{display:flex;justify-content:center}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14px;background:var(--card);
+ border:1px solid var(--line);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#f2ece2;color:var(--dark);font-weight:600}
+tr:last-child td{border-bottom:none}
+ul.clean{margin:8px 0;padding-left:20px}
+ul.clean li{margin:5px 0}
+.tag{display:inline-block;background:#f0ebe2;border:1px solid var(--line);border-radius:20px;padding:3px 12px;font-size:13px;margin:3px 4px 0 0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:860px){.wrap{flex-direction:column}nav.side{position:static;width:auto;height:auto;display:flex;flex-wrap:wrap;gap:4px}
+ nav.side .brand,nav.side .sub,nav.side .back{width:100%}main{padding:26px 18px 90px}.meta,.grid2{grid-template-columns:1fr}header.top h1{font-size:30px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="side">
+  <div class="brand"><img src="../assets/img/logo.jpg" alt="ARX"><b>ARX Parfums</b></div>
+  <div class="sub">Entrega 3 · Diseño</div>
+  <a href="#t1"><span class="n">1</span> Arquitectura del sistema</a>
+  <a href="#t2"><span class="n">2</span> Diagrama de clases</a>
+  <a href="#t3"><span class="n">3</span> Base de datos</a>
+  <a href="#t4"><span class="n">4</span> Diagramas de secuencia</a>
+  <a href="#t5"><span class="n">5</span> Diseño de interfaz</a>
+  <a href="#t6"><span class="n">6</span> Patrones de diseño</a>
+  <a href="#t7"><span class="n">7</span> Diagrama de despliegue</a>
+  <a href="#t8"><span class="n">8</span> Plan de pruebas</a>
+  <a href="#t9"><span class="n">9</span> Stack tecnológico</a>
+  <div class="back">
+    <a href="../index.html">← Inicio del sitio</a>
+    <a href="../login.html">🖥️ Probar el sistema</a>
+    <a href="../catalogo/tienda.html">🛍️ Catálogo web</a>
+  </div>
+</nav>
+
+<main>
+<header class="top">
+  <div class="k">Uninorte · Ingeniería de Software I</div>
+  <h1>Documentación de Diseño</h1>
+  <p class="serif" style="font-size:22px;color:var(--gold)">Sistema ARX Parfums — Gestión y Tienda Online</p>
+  <p>Trabajo Práctico Integrador — Entrega 3: Diseño</p>
+</header>
+
+<div class="meta">
+  <div><b>Proyecto:</b> ARX Parfums</div>
+  <div><b>Grupo:</b> _______________</div>
+  <div><b>Integrantes:</b> _______________</div>
+  <div><b>Fecha:</b> _______________</div>
+  <div><b>Repositorio:</b> GitHub</div>
+  <div><b>Sitio:</b> GitHub Pages</div>
+</div>
+<div class="note">📝 <b>Para completar:</b> reemplazá los campos del grupo (integrantes, fecha) y verificá que los nombres de entidades coincidan con el <i>modelo de dominio</i> y el <i>glosario</i> de tu Entrega 2 (Análisis).</div>
+
+<!-- 1 ARQUITECTURA -->
+<section id="t1">
+  <h2>1. Arquitectura del sistema</h2>
+  <div class="pts">14 puntos</div>
+  <p>ARX Parfums se construyó como una <b>aplicación web monolítica con arquitectura en capas</b> (layered architecture) sobre un modelo <b>cliente–servidor</b>. La lógica se organiza en cuatro capas con responsabilidades bien separadas, más una <b>API REST ligera</b> que alimenta el catálogo público.</p>
+
+  <div class="diagram">
+  <pre class="mermaid">
+flowchart TB
+  subgraph CLI["🖥️ Cliente (Navegador)"]
+    A1["Panel de administración<br/>(HTML + CSS + JS)"]
+    A2["Catálogo web público<br/>(JS, consume API)"]
+  end
+  subgraph SRV["🖧 Servidor Web — Apache + PHP 8"]
+    P["Capa de Presentación<br/>Vistas PHP · plantillas · assets"]
+    L["Capa de Lógica de Negocio<br/>Módulos: ventas, cuotas, caja,<br/>inventario, compras, reportes"]
+    D["Capa de Acceso a Datos<br/>PDO · Repositorios / DAO"]
+    API["API REST<br/>catalogo_productos.php"]
+  end
+  DB[("💾 Base de Datos<br/>MySQL / MariaDB")]
+  A1 -->|HTTPS| P
+  A2 -->|HTTPS · JSON| API
+  P --> L
+  L --> D
+  API --> D
+  D -->|SQL vía PDO| DB
+  </pre>
+  <div class="cap">Figura 1.1 — Arquitectura en capas del sistema ARX Parfums.</div>
+  </div>
+
+  <h3>Responsabilidades de cada capa</h3>
+  <table>
+    <tr><th>Capa</th><th>Responsabilidad</th><th>Componentes</th></tr>
+    <tr><td><b>Presentación</b></td><td>Mostrar información y capturar la interacción del usuario.</td><td>Vistas PHP, HTML/CSS, JavaScript, catálogo público</td></tr>
+    <tr><td><b>Lógica de negocio</b></td><td>Reglas del negocio: registrar ventas, generar planes de cuotas, controlar caja, validar stock.</td><td>Módulos <code>ventas</code>, <code>cuotas</code>, <code>caja</code>, <code>inventario</code>, <code>compras</code>, <code>reportes</code></td></tr>
+    <tr><td><b>Acceso a datos</b></td><td>Encapsular las consultas y la conexión a la base de datos.</td><td>PDO, función <code>getDB()</code>, repositorios</td></tr>
+    <tr><td><b>Base de datos</b></td><td>Persistencia e integridad de los datos.</td><td>MySQL / MariaDB (23 tablas)</td></tr>
+  </table>
+
+  <h3>Justificación de la elección (requisitos no funcionales y contexto)</h3>
+  <table>
+    <tr><th>Requisito no funcional / contexto</th><th>Cómo lo favorece la arquitectura en capas</th></tr>
+    <tr><td><b>Mantenibilidad</b></td><td>La separación en capas permite modificar la interfaz o una consulta sin afectar la lógica de negocio.</td></tr>
+    <tr><td><b>Seguridad</b></td><td>El acceso pasa por una capa de autenticación (sesión + roles); los datos nunca se consultan directo desde la vista.</td></tr>
+    <tr><td><b>Bajo costo de operación</b></td><td>Un monolito corre en <b>hosting compartido cPanel</b> económico; no requiere orquestación de servicios.</td></tr>
+    <tr><td><b>Portabilidad</b></td><td>El mismo código corre en XAMPP (desarrollo) y en cPanel (producción) sin cambios de arquitectura.</td></tr>
+    <tr><td><b>Contexto del cliente</b></td><td>Es una <b>perfumería pequeña, de un solo local</b>, con pocos usuarios concurrentes. Microservicios o arquitecturas distribuidas serían sobre-ingeniería; el monolito en capas da el mejor equilibrio costo/beneficio.</td></tr>
+  </table>
+</section>
+
+<!-- 2 CLASES -->
+<section id="t2">
+  <h2>2. Diagrama de clases de diseño</h2>
+  <div class="pts">14 puntos</div>
+  <p>El diagrama combina las <b>entidades del dominio</b> (reconocibles del modelo de negocio) con las <b>clases técnicas</b> de la arquitectura: un controlador, servicios de negocio, repositorios de acceso a datos y la conexión como <i>Singleton</i>.</p>
+
+  <div class="diagram">
+  <pre class="mermaid">
+classDiagram
+  direction LR
+  class Producto{
+    +int id
+    +string codigo
+    +string nombre
+    +decimal precioCosto
+    +decimal precioVenta
+    +int stockActual
+    +int stockMinimo
+    +bool activo
+    +disminuirStock(int) void
+    +hayStock(int) bool
+  }
+  class Categoria{
+    +int id
+    +string nombre
+  }
+  class Cliente{
+    +int id
+    +string nombre
+    +string telefono
+    +string documento
+  }
+  class Venta{
+    +int id
+    +string numeroFactura
+    +datetime fechaHora
+    +decimal subtotal
+    +decimal total
+    +TipoPago tipoPago
+    +EstadoVenta estado
+    +calcularTotal() decimal
+  }
+  class VentaDetalle{
+    +int id
+    +int cantidad
+    +decimal precioUnitario
+    +decimal subtotal
+  }
+  class CuentaCredito{
+    +int id
+    +decimal montoTotal
+    +decimal anticipo
+    +int numeroCuotas
+    +date fechaInicio
+    +EstadoCredito estado
+    +saldoPendiente() decimal
+  }
+  class Cuota{
+    +int id
+    +int numeroCuota
+    +decimal monto
+    +decimal montoPagado
+    +date fechaVencimiento
+    +EstadoCuota estado
+    +estaVencida() bool
+    +registrarPago(decimal) void
+  }
+  class CuotaPago{
+    +int id
+    +decimal monto
+    +MetodoPago metodo
+    +datetime creadoEn
+  }
+  class Usuario{
+    +int id
+    +string nombre
+    +string usuario
+    -string password
+    +bool activo
+    +autenticar(clave) bool
+  }
+  class Rol{
+    +int id
+    +string codigo
+    +string nombre
+  }
+  class TurnoCaja{
+    +int id
+    +decimal saldoInicial
+    +decimal diferencia
+    +EstadoTurno estado
+    +cerrar(decimal) void
+  }
+  class VentaController{
+    +registrarVenta(datos) Venta
+    +anular(id) void
+  }
+  class VentaService{
+    +crearVenta(datos) Venta
+    +generarPlanCuotas(cc) void
+  }
+  class ProductoRepository{
+    +buscarPorCodigo(cod) Producto
+    +guardar(p) void
+  }
+  class Database{
+    -PDO conexion$
+    +getInstance() PDO$
+  }
+
+  Rol "1" --> "0..*" Usuario : tiene
+  Categoria "1" --> "0..*" Producto : clasifica
+  Cliente "1" --> "0..*" Venta : realiza
+  Usuario "1" --> "0..*" Venta : registra
+  TurnoCaja "1" --> "0..*" Venta : contiene
+  Venta "1" *-- "1..*" VentaDetalle : incluye
+  Producto "1" --> "0..*" VentaDetalle : figura_en
+  Venta "1" --> "0..1" CuentaCredito : genera
+  Cliente "1" --> "0..*" CuentaCredito : debe
+  CuentaCredito "1" *-- "1..*" Cuota : plan
+  Cuota "1" *-- "0..*" CuotaPago : cobros
+  VentaController ..> VentaService : usa
+  VentaService ..> ProductoRepository : usa
+  ProductoRepository ..> Database : usa
+  </pre>
+  <div class="cap">Figura 2.1 — Diagrama de clases de diseño (dominio + clases técnicas).</div>
+  </div>
+  <p>Las <b>entidades de negocio</b> (Producto, Cliente, Venta, CuentaCredito, Cuota…) provienen del modelo de dominio del Análisis. Se agregan las <b>clases técnicas</b> propias del diseño: <code>VentaController</code> (controlador), <code>VentaService</code> (lógica de negocio), <code>ProductoRepository</code> (acceso a datos) y <code>Database</code> (conexión única, patrón Singleton). Se muestran <b>visibilidad</b> (+ público, − privado), <b>tipos</b>, <b>firmas de métodos</b> y relaciones de <b>composición</b> (◆, p. ej. Venta◆VentaDetalle) y <b>asociación</b> con <b>multiplicidad</b>.</p>
+</section>
+
+<!-- 3 BASE DE DATOS -->
+<section id="t3">
+  <h2>3. Diseño de base de datos</h2>
+  <div class="pts">14 puntos</div>
+  <p>La base <code>arx_parfums</code> tiene <b>23 tablas</b> en MySQL/MariaDB con claves primarias, claves foráneas y restricciones de integridad. A continuación el modelo entidad-relación de las entidades centrales.</p>
+
+  <div class="diagram">
+  <pre class="mermaid">
+erDiagram
+  ROLES ||--o{ USUARIOS : tiene
+  CATEGORIAS ||--o{ PRODUCTOS : clasifica
+  PRODUCTOS ||--o{ PRODUCTO_VARIANTES : tiene
+  CLIENTES ||--o{ VENTAS : realiza
+  USUARIOS ||--o{ VENTAS : registra
+  TURNOS_CAJA ||--o{ VENTAS : contiene
+  VENTAS ||--|{ VENTA_DETALLE : incluye
+  PRODUCTOS ||--o{ VENTA_DETALLE : figura
+  VENTAS ||--o| CUENTAS_CREDITO : genera
+  CLIENTES ||--o{ CUENTAS_CREDITO : debe
+  CUENTAS_CREDITO ||--|{ CUOTAS : plan
+  CUOTAS ||--o{ CUOTA_PAGOS : cobros
+  TURNOS_CAJA ||--o{ CAJA_MOVIMIENTOS : agrupa
+  VENTAS ||--o{ CAJA_MOVIMIENTOS : origina
+  USUARIOS ||--o{ TURNOS_CAJA : abre
+
+  CLIENTES {
+    int id PK
+    varchar nombre
+    varchar telefono
+    varchar documento
+  }
+  PRODUCTOS {
+    int id PK
+    int categoria_id FK
+    varchar codigo UK
+    decimal precio_venta
+    int stock_actual
+  }
+  VENTAS {
+    int id PK
+    varchar numero_factura
+    int cliente_id FK
+    int usuario_id FK
+    int turno_caja_id FK
+    decimal total
+    enum tipo_pago
+    enum estado
+  }
+  VENTA_DETALLE {
+    int id PK
+    int venta_id FK
+    int producto_id FK
+    int cantidad
+    decimal subtotal
+  }
+  CUENTAS_CREDITO {
+    int id PK
+    int venta_id FK
+    int cliente_id FK
+    decimal monto_total
+    int numero_cuotas
+    enum estado
+  }
+  CUOTAS {
+    int id PK
+    int cuenta_credito_id FK
+    int numero_cuota
+    decimal monto
+    date fecha_vencimiento
+    enum estado
+  }
+  CUOTA_PAGOS {
+    int id PK
+    int cuota_id FK
+    decimal monto
+    enum metodo_pago
+  }
+  TURNOS_CAJA {
+    int id PK
+    int usuario_id FK
+    decimal saldo_inicial
+    enum estado
+  }
+  </pre>
+  <div class="cap">Figura 3.1 — Modelo entidad-relación (entidades centrales). PK = clave primaria, FK = foránea, UK = única.</div>
+  </div>
+
+  <h3>Las 23 tablas del sistema</h3>
+  <table>
+    <tr><th>Grupo</th><th>Tablas</th></tr>
+    <tr><td>Seguridad / usuarios</td><td>usuarios, roles, logs_auditoria</td></tr>
+    <tr><td>Catálogo / inventario</td><td>categorias, productos, producto_variantes, movimientos_stock</td></tr>
+    <tr><td>Clientes y ventas</td><td>clientes, ventas, venta_detalle</td></tr>
+    <tr><td>Crédito / cuotas</td><td>cuentas_credito, cuotas, cuota_pagos</td></tr>
+    <tr><td>Caja</td><td>turnos_caja, caja_movimientos, gastos, ingresos_extra</td></tr>
+    <tr><td>Compras / proveedores</td><td>proveedores, compras, compra_detalle, pagos_proveedor</td></tr>
+    <tr><td>Cotizaciones</td><td>cotizaciones, cotizacion_detalle</td></tr>
+  </table>
+
+  <h3>Normalización</h3>
+  <p>El modelo alcanza la <b>Tercera Forma Normal (3FN)</b>:</p>
+  <ul class="clean">
+    <li><b>1FN:</b> todos los atributos son atómicos; no hay grupos repetidos (los ítems de una venta están en <code>venta_detalle</code>, no en columnas repetidas).</li>
+    <li><b>2FN:</b> en las tablas con clave compuesta lógica (detalles), cada atributo depende de la entidad completa; por eso se usan claves primarias propias (<code>id</code>) y FKs.</li>
+    <li><b>3FN:</b> no hay dependencias transitivas; los datos del cliente viven en <code>clientes</code> y la venta solo guarda <code>cliente_id</code>.</li>
+  </ul>
+  <p><b>Desnormalización justificada:</b> se guarda <code>costo_unitario</code> en <code>venta_detalle</code> y <code>subtotal</code>/<code>total</code> en <code>ventas</code> a propósito, para <b>congelar el precio histórico</b> de cada operación aunque el precio del producto cambie después. Es una decisión consciente para la exactitud de los reportes.</p>
+</section>
+
+<!-- 4 SECUENCIA -->
+<section id="t4">
+  <h2>4. Diagramas de secuencia de diseño</h2>
+  <div class="pts">12 puntos</div>
+
+  <h3>4.1 — Registrar una venta a crédito (con flujo de error)</h3>
+  <div class="diagram">
+  <pre class="mermaid">
+sequenceDiagram
+  actor U as Cajero
+  participant V as POS (Vista)
+  participant C as VentaController
+  participant S as VentaService
+  participant PR as ProductoRepository
+  participant DB as Base de Datos
+  U->>V: Carga productos, cliente y "crédito"
+  V->>C: registrarVenta(datos)
+  C->>S: crearVenta(datos)
+  S->>PR: hayStock(producto, cantidad)
+  PR->>DB: SELECT stock_actual
+  DB-->>PR: stock
+  alt Stock insuficiente
+    PR-->>S: false
+    S-->>C: Error("Stock insuficiente")
+    C-->>V: Mostrar mensaje de error
+  else Stock disponible
+    S->>DB: INSERT ventas + venta_detalle
+    S->>DB: UPDATE productos (descontar stock)
+    S->>S: generarPlanCuotas(cuentaCredito)
+    S->>DB: INSERT cuentas_credito + cuotas
+    S-->>C: Venta creada
+    C-->>V: Comprobante + plan de cuotas
+  end
+  </pre>
+  <div class="cap">Figura 4.1 — Caso de uso "Registrar venta a crédito". Recorre interfaz → lógica → acceso a datos, con flujo alternativo de error.</div>
+  </div>
+
+  <h3>4.2 — Cobrar una cuota (con validación de turno)</h3>
+  <div class="diagram">
+  <pre class="mermaid">
+sequenceDiagram
+  actor U as Cajero
+  participant V as Detalle de crédito (Vista)
+  participant C as CuotaController
+  participant S as CajaService
+  participant DB as Base de Datos
+  U->>V: Clic en "Cobrar" (monto)
+  V->>C: registrarCobro(cuotaId, monto)
+  C->>S: verificarTurnoAbierto()
+  alt Sin turno abierto
+    S-->>C: Error("Abrí un turno")
+    C-->>V: Mostrar aviso
+  else Turno abierto
+    C->>DB: INSERT cuota_pagos
+    C->>DB: UPDATE cuotas (monto_pagado, estado)
+    C->>DB: INSERT caja_movimientos (ingreso)
+    C->>DB: UPDATE cuentas_credito (saldo/estado)
+    C-->>V: "Cobro registrado" + saldo actualizado
+  end
+  </pre>
+  <div class="cap">Figura 4.2 — Caso de uso "Cobrar cuota" con flujo alternativo (sin turno de caja).</div>
+  </div>
+</section>
+
+<!-- 5 INTERFAZ -->
+<section id="t5">
+  <h2>5. Diseño de interfaz de usuario</h2>
+  <div class="pts">10 puntos</div>
+  <p>El sistema cuenta con un <b>prototipo navegable de alta fidelidad en HTML</b>, publicado en este mismo sitio. Incluye el panel de administración completo y el catálogo web <b>funcional</b> (agregar al carrito, ver carrito, comprar).</p>
+  <p>
+    <a class="tag" href="../login.html">🖥️ Abrir el sistema (admin)</a>
+    <a class="tag" href="../catalogo/tienda.html">🛍️ Abrir el catálogo web</a>
+  </p>
+  <div class="grid2">
+    <div class="diagram"><img src="../capturas/dashboard.png" alt="Dashboard" style="width:100%;border-radius:8px"><div class="cap">Panel general</div></div>
+    <div class="diagram"><img src="../capturas/punto-de-venta.png" alt="POS" style="width:100%;border-radius:8px"><div class="cap">Punto de venta</div></div>
+    <div class="diagram"><img src="../capturas/cuotas.png" alt="Cuotas" style="width:100%;border-radius:8px"><div class="cap">Cuotas y créditos</div></div>
+    <div class="diagram"><img src="../capturas/catalogo-web.png" alt="Catálogo" style="width:100%;border-radius:8px"><div class="cap">Catálogo web</div></div>
+  </div>
+  <p>Las pantallas son coherentes con los casos de uso (registrar venta, cobrar cuota, gestionar clientes, publicar catálogo) y reutilizan los mismos campos, acciones y navegación definidos en los wireframes del Análisis.</p>
+</section>
+
+<!-- 6 PATRONES -->
+<section id="t6">
+  <h2>6. Patrones de diseño aplicados</h2>
+  <div class="pts">8 puntos</div>
+  <table>
+    <tr><th>Patrón</th><th>Dónde se aplica</th><th>Qué problema resuelve</th></tr>
+    <tr><td><b>MVC</b> (Modelo-Vista-Controlador)</td><td>Cada módulo separa la vista (HTML/PHP), el controlador (procesa la acción) y el modelo (entidades + BD).</td><td>Ordena el código y permite cambiar la interfaz sin tocar la lógica.</td></tr>
+    <tr><td><b>Singleton</b></td><td>Función <code>getDB()</code>: crea <b>una sola</b> instancia de la conexión PDO y la reutiliza.</td><td>Evita abrir decenas de conexiones a la BD por petición; ahorra recursos.</td></tr>
+    <tr><td><b>Repository / DAO</b></td><td>El acceso a cada entidad (productos, ventas, cuotas) se concentra en funciones/clases de acceso a datos.</td><td>Centraliza las consultas SQL; si cambia la BD, se toca un solo lugar.</td></tr>
+    <tr><td><b>Front Controller + Guard</b></td><td>Verificación de sesión y rol al inicio de cada página protegida.</td><td>Un único punto de control de autenticación y permisos.</td></tr>
+  </table>
+</section>
+
+<!-- 7 DESPLIEGUE -->
+<section id="t7">
+  <h2>7. Diagrama de despliegue</h2>
+  <div class="pts">10 puntos</div>
+  <div class="diagram">
+  <pre class="mermaid">
+flowchart LR
+  subgraph N1["💻 Dispositivo cliente"]
+    B["Navegador web<br/>(Chrome / móvil)"]
+  end
+  subgraph N2["☁️ Servidor de aplicación — cPanel"]
+    W["Apache + PHP 8<br/>«artefacto» App ARX Parfums"]
+  end
+  subgraph N3["🗄️ Servidor de base de datos"]
+    M["MySQL / MariaDB<br/>«artefacto» esquema arx_parfums"]
+  end
+  subgraph N4["🌐 GitHub Pages"]
+    G["Prototipo + catálogo<br/>«artefacto» HTML/CSS/JS"]
+  end
+  B -->|HTTPS 443| W
+  B -->|HTTPS 443| G
+  W -->|TCP 3306 · PDO| M
+  </pre>
+  <div class="cap">Figura 7.1 — Diagrama de despliegue con nodos, artefactos y protocolos.</div>
+  </div>
+  <p>La aplicación productiva corre en un <b>servidor cPanel</b> (Apache + PHP) que se conecta por <b>TCP 3306</b> a la base MySQL. El cliente accede por <b>HTTPS</b>. El prototipo y el catálogo de demostración se publican de forma estática en <b>GitHub Pages</b> (también por HTTPS). Es consistente con la arquitectura en capas y con el stack tecnológico.</p>
+</section>
+
+<!-- 8 PRUEBAS -->
+<section id="t8">
+  <h2>8. Plan de pruebas</h2>
+  <div class="pts">10 puntos</div>
+  <h3>Estrategia</h3>
+  <table>
+    <tr><th>Tipo</th><th>Alcance</th><th>Herramientas</th></tr>
+    <tr><td><b>Unitarias</b></td><td>Lógica pura: cálculo de total/subtotal, generación del plan de cuotas, cálculo del arqueo (diferencia de caja).</td><td>PHPUnit</td></tr>
+    <tr><td><b>Integración</b></td><td>Acceso a datos (PDO ↔ MySQL), endpoint del catálogo (API JSON), flujo POS → BD.</td><td>PHPUnit + BD de prueba</td></tr>
+    <tr><td><b>Aceptación</b></td><td>Casos de uso completos desde la interfaz (registrar venta, cobrar cuota, agregar al carrito).</td><td>Pruebas manuales guiadas / navegador</td></tr>
+  </table>
+  <h3>Casos de prueba y criterios de éxito</h3>
+  <table>
+    <tr><th>ID</th><th>Caso de uso</th><th>Criterio de éxito verificable</th></tr>
+    <tr><td>CP-01</td><td>Registrar venta al contado</td><td>Se crea la venta, baja el stock y se registra el ingreso en caja por el total exacto.</td></tr>
+    <tr><td>CP-02</td><td>Venta a crédito</td><td>Se genera la cuenta de crédito y N cuotas cuya suma = total − anticipo.</td></tr>
+    <tr><td>CP-03</td><td>Cobrar cuota</td><td>El saldo del crédito baja por el monto cobrado y el estado de la cuota cambia a "pagada/parcial".</td></tr>
+    <tr><td>CP-04</td><td>Cobrar sin turno abierto</td><td>El sistema impide el cobro y muestra el aviso correspondiente.</td></tr>
+    <tr><td>CP-05</td><td>Agregar al carrito (catálogo)</td><td>El contador del carrito aumenta y el total se recalcula correctamente.</td></tr>
+    <tr><td>CP-06</td><td>Cierre de caja (arqueo)</td><td>La diferencia = saldo declarado − saldo calculado.</td></tr>
+  </table>
+  <p>Cada caso de prueba se vincula directamente a un caso de uso del Análisis; la prueba se considera superada solo si cumple el criterio verificable indicado.</p>
+</section>
+
+<!-- 9 STACK -->
+<section id="t9">
+  <h2>9. Stack tecnológico final</h2>
+  <div class="pts">8 puntos</div>
+  <table>
+    <tr><th>Categoría</th><th>Tecnología</th><th>Versión</th><th>Justificación</th></tr>
+    <tr><td>Lenguaje backend</td><td>PHP</td><td>8.x</td><td>Amplio soporte en hosting económico (cPanel); curva de aprendizaje baja.</td></tr>
+    <tr><td>Base de datos</td><td>MySQL / MariaDB</td><td>10.11</td><td>Relacional, gratuita, estándar en hosting compartido; ideal para datos con integridad referencial.</td></tr>
+    <tr><td>Servidor web</td><td>Apache</td><td>2.4</td><td>Incluido en XAMPP y cPanel; configuración simple con <code>.htaccess</code>.</td></tr>
+    <tr><td>Acceso a datos</td><td>PDO</td><td>—</td><td>Consultas preparadas → protección contra inyección SQL.</td></tr>
+    <tr><td>Frontend</td><td>HTML5 · CSS3 · JavaScript</td><td>—</td><td>Sin framework pesado: carga rápida y fácil mantenimiento.</td></tr>
+    <tr><td>Librerías UI</td><td>Toastify · SweetAlert2 · Bootstrap Icons</td><td>11 / 1.9</td><td>Notificaciones y confirmaciones del catálogo web.</td></tr>
+    <tr><td>Entorno dev</td><td>XAMPP</td><td>—</td><td>Apache + MySQL + PHP en un solo instalador.</td></tr>
+    <tr><td>Control de versiones</td><td>Git + GitHub</td><td>—</td><td>Versionado y publicación del sitio en GitHub Pages.</td></tr>
+  </table>
+  <div class="note">📝 <b>Cambios respecto a la Conceptualización:</b> indicá acá cualquier ajuste frente a la selección preliminar (por ejemplo, si antes se pensó en otro framework o base de datos y por qué se mantuvo/cambió).</div>
+</section>
+
+<p style="text-align:center;color:var(--muted);margin-top:60px;border-top:1px solid var(--line);padding-top:24px">
+  ARX Parfums · Documentación de Diseño — Entrega 3 · Desarrollado con Estudio CODEX
+</p>
+</main>
+</div>
+
+<script src="mermaid.min.js"></script>
+<script>
+mermaid.initialize({startOnLoad:true, theme:'base', securityLevel:'loose', themeVariables:{
+  primaryColor:'#fbf7ef', primaryBorderColor:'#b2863a', primaryTextColor:'#1b1a1f',
+  lineColor:'#9a8a66', fontFamily:'Inter, sans-serif', fontSize:'14px'
+}});
+</script>
+</body>
+</html>

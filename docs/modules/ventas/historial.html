@@ -26,7 +26,7 @@
 <!-- Navegacion -->
 <nav class="nav-grupo">
 <div class="nav-titulo">Principal</div>
-<a class="nav-item" href="../../index.html">
+<a class="nav-item" href="../../panel.html">
 <span class="nav-icono">◈</span> Dashboard
         </a>
 <a class="nav-item activo" href="../../modules/ventas/pos.html">
@@ -280,7 +280,7 @@
 <div id="demoToast"></div>
 <script>
 (function(){
-  var KNOWN=["index.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
+  var KNOWN=["index.html","panel.html", "login.html", "modules/ventas/pos.html", "modules/ventas/historial.html", "modules/caja/index.html", "modules/clientes/index.html", "modules/clientes/detalle.html", "modules/cuotas/index.html", "modules/cuotas/detalle.html", "modules/inventario/index.html", "modules/proveedores/index.html", "modules/compras/index.html", "modules/cotizaciones/index.html", "modules/contabilidad/index.html", "modules/reportes/index.html", "modules/usuarios/index.html", "modules/auditoria/index.html", "modules/respaldo/index.html", "catalogo/tienda.html", "catalogo/carrito.html"], IS_LOGIN=false, PREFIX="../../";
   var tEl=document.getElementById('demoToast'), tm;
   function toast(m){ if(!tEl)return; tEl.textContent=m; tEl.classList.add('show'); clearTimeout(tm); tm=setTimeout(function(){tEl.classList.remove('show');},2600); }
   function allowed(href){
@@ -298,7 +298,7 @@
   },true);
   document.addEventListener('submit',function(e){
     e.preventDefault();
-    if(IS_LOGIN){ window.location.href=PREFIX+'index.html'; return; }
+    if(IS_LOGIN){ window.location.href=PREFIX+'panel.html'; return; }
     toast('Formulario deshabilitado en la versión demostrativa.');
   },true);
 })();
